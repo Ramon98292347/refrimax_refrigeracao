@@ -1,0 +1,231 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 215 50% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 50% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 50% 15%;
+
+    --primary: 215 80% 35%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 200 85% 55%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 20% 96%;
+    --muted-foreground: 215 20% 45%;
+
+    --accent: 200 90% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 210 25% 90%;
+    --input: 210 25% 90%;
+    --ring: 215 80% 35%;
+
+    --radius: 0.75rem;
+
+    /* Custom Colors */
+    --hero-gradient-start: 215 85% 25%;
+    --hero-gradient-end: 200 80% 45%;
+    --card-shadow: 215 50% 15%;
+    --whatsapp: 142 70% 45%;
+    --whatsapp-hover: 142 70% 40%;
+    --ice-blue: 200 100% 97%;
+    --frost: 200 60% 94%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 215 50% 8%;
+    --foreground: 210 20% 98%;
+
+    --card: 215 50% 12%;
+    --card-foreground: 210 20% 98%;
+
+    --popover: 215 50% 12%;
+    --popover-foreground: 210 20% 98%;
+
+    --primary: 200 85% 55%;
+    --primary-foreground: 215 50% 10%;
+
+    --secondary: 215 80% 35%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 215 40% 18%;
+    --muted-foreground: 210 20% 70%;
+
+    --accent: 200 90% 50%;
+    --accent-foreground: 215 50% 10%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 215 40% 20%;
+    --input: 215 40% 20%;
+    --ring: 200 85% 55%;
+
+    --hero-gradient-start: 215 85% 15%;
+    --hero-gradient-end: 200 80% 30%;
+    --ice-blue: 215 50% 12%;
+    --frost: 215 40% 15%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+@layer components {
+  .gradient-hero {
+    background: linear-gradient(135deg, hsl(var(--hero-gradient-start)) 0%, hsl(var(--hero-gradient-end)) 100%);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+  }
+
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-lg border border-border/50;
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24 px-4;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto px-6 md:px-10 lg:px-16;
+  }
+
+  .btn-whatsapp {
+    @apply bg-whatsapp text-white font-semibold px-6 py-3 rounded-full shadow-lg 
+           hover:bg-whatsapp-hover hover:shadow-xl transition-all duration-300 
+           flex items-center gap-2;
+  }
+
+  @keyframes pulse-whatsapp {
+    0%, 100% {
+      box-shadow: 0 0 0 0 hsla(142, 70%, 45%, 0.7);
+    }
+    50% {
+      box-shadow: 0 0 0 15px hsla(142, 70%, 45%, 0);
+    }
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.6s ease-out forwards;
+    opacity: 0;
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-delay-100 { animation-delay: 100ms; }
+  .animate-delay-200 { animation-delay: 200ms; }
+  .animate-delay-300 { animation-delay: 300ms; }
+  .animate-delay-400 { animation-delay: 400ms; }
+  .animate-delay-500 { animation-delay: 500ms; }
+
+  .service-card {
+    @apply bg-card rounded-2xl p-6 shadow-lg border border-border/50 
+           transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 
+           hover:border-secondary/30;
+  }
+
+  .price-card {
+    @apply bg-card rounded-2xl p-6 shadow-lg border-2 border-transparent 
+           transition-all duration-300 hover:border-secondary hover:shadow-2xl;
+  }
+
+  .price-card-featured {
+    @apply bg-gradient-to-br from-primary to-secondary text-white 
+           rounded-2xl p-6 shadow-2xl transform scale-105;
+  }
+
+  /* Hover azul no preço */
+  .price-hover-blue {
+    @apply transition-all duration-300 cursor-pointer;
+  }
+  .price-hover-blue:hover {
+    background: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 10px rgba(37, 99, 235, 0.5));
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .bg-ice-blue {
+    background-color: hsl(var(--ice-blue));
+  }
+
+  .bg-frost {
+    background-color: hsl(var(--frost));
+  }
+
+  .bg-whatsapp {
+    background-color: hsl(var(--whatsapp));
+  }
+
+  .hover\:bg-whatsapp-hover:hover {
+    background-color: hsl(var(--whatsapp-hover));
+  }
+
+  .shadow-glow {
+    box-shadow: 0 0 40px hsla(var(--secondary), 0.3);
+  }
+
+  .shadow-card {
+    box-shadow: 0 10px 40px -10px hsla(var(--card-shadow), 0.15);
+  }
+}
